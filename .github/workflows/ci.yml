@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - name: Install
-        run: cd apps/frontend && npm ci
+        run: cd apps/frontend && if [ -f package-lock.json ]; then npm ci; else npm install; fi
       - name: Type check
         run: cd apps/frontend && npm run type-check
       - name: Build
