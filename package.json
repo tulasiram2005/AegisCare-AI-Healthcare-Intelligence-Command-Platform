@@ -1,0 +1,24 @@
+{
+  "name": "healthcare-intelligence-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virtue Foundation Healthcare Intelligence Platform — Databricks Hackathon",
+  "workspaces": [
+    "apps/frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "dev:backend": "cd apps/backend && python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build",
+    "test:backend": "cd apps/backend && pytest",
+    "test:frontend": "cd apps/frontend && npm test",
+    "lint": "cd apps/frontend && npm run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

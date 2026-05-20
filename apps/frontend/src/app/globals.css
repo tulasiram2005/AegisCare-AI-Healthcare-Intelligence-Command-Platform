@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 92%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 92%;
+    --primary: 251 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 210 40% 80%;
+    --muted: 222 47% 10%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 251 85% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 40% 14%;
+    --input: 222 40% 14%;
+    --ring: 251 85% 65%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sora), system-ui, sans-serif;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-sm; }
+}
+
+@layer utilities {
+  .font-mono { font-family: var(--font-dm-mono), monospace; }
+  .glass { @apply bg-card/60 backdrop-blur-sm border border-border; }
+  .glow-accent { box-shadow: 0 0 20px rgba(108, 99, 255, 0.15); }
+}

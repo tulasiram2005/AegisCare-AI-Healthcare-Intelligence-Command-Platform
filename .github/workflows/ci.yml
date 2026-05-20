@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:15-3.3-alpine
+        env:
+          POSTGRES_DB: healthcare_intel_test
+          POSTGRES_USER: hci_user
+          POSTGRES_PASSWORD: hci_test_password
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install deps
+        run: |
+          cd apps/backend
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Lint
+        run: cd apps/backend && ruff check .
+      - name: Type check
+        run: cd apps/backend && mypy app --ignore-missing-imports
+      - name: Test
+        env:
+          DATABASE_URL: postgresql+asyncpg://hci_user:hci_test_password@localhost:5432/healthcare_intel_test
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: cd apps/backend && pytest tests/ -v --cov=app --cov-report=xml
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Install
+        run: cd apps/frontend && npm ci
+      - name: Type check
+        run: cd apps/frontend && npm run type-check
+      - name: Build
+        run: cd apps/frontend && npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
